@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f3ee;
+  --foreground: #202622;
+  --ink: #202622;
+  --muted: #69716c;
+  --line: #d9ddd5;
+  --lime: #c8f169;
+  --coral: #ff725e;
+  --blue: #bfd8ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+.grain {
+  background-image: radial-gradient(
+    rgba(32, 38, 34, 0.055) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 5px 5px;
+}
+.meter {
+  background: linear-gradient(90deg, var(--coral), #f5bb5c 54%, #a8dd5c);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.55s ease both;
+}
+.delay-1 {
+  animation-delay: 0.08s;
+}
+@media (max-width: 700px) {
+  .hide-mobile {
+    display: none;
+  }
+}
